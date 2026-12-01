@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stock &amp; Co — Grocery Inventory Demo</title>
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      // Dark mode is the default; only an explicit "light" preference opts out.
+      try {
+        if (localStorage.getItem('stockco_theme') === 'light') {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {
+        /* localStorage unavailable — fall back to the default dark theme */
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <rect width="300" height="300" fill="#1a1a1a"/>
+  <g fill="none" stroke="#404040" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M112 116h110l-14 64a12 12 0 0 1-12 10h-58a12 12 0 0 1-12-10l-14-64z"/>
+    <path d="M112 116l-8-22H88"/>
+    <circle cx="142" cy="212" r="8"/>
+    <circle cx="192" cy="212" r="8"/>
+  </g>
+  <text x="150" y="262" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" fill="#525252">Stock &amp; Co</text>
+</svg>
