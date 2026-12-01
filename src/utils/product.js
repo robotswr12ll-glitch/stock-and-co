@@ -2,45 +2,43 @@
 
 export const PLACEHOLDER_IMAGE = '/placeholder.svg';
 
-// [keyword to match in product name, loremflickr search term, lock id]
-// Lock pins one specific photo per product so images are stable across reloads.
+// [keyword to match in product name, Unsplash photo ID]
+// Direct images.unsplash.com CDN links — no API key, stable, reliable.
+// (source.unsplash.com is deprecated; the CDN itself works fine.)
 const PRODUCT_PHOTOS = [
-  ['banana', 'banana', 101],
-  ['spinach', 'spinach', 102],
-  ['apple', 'apple,fruit', 103],
-  ['milk', 'milk', 104],
-  ['egg', 'eggs', 105],
-  ['chicken', 'chicken', 106],
-  ['salmon', 'salmon', 107],
-  ['sourdough', 'bread', 108],
-  ['croissant', 'croissant', 109],
-  ['pasta', 'pasta', 110],
-  ['olive oil', 'oliveoil', 111],
-  ['chip', 'chips', 112],
-  ['chocolate', 'chocolate', 113],
-  ['coffee', 'coffee', 114],
-  ['sparkling water', 'water', 115],
-  ['ice cream', 'icecream', 116],
-  ['pizza', 'pizza', 117],
-  ['paper towel', 'towel', 118],
-  ['dish soap', 'soap', 119],
-  ['vitamin', 'vitamins', 120],
-  ['shampoo', 'shampoo', 121],
-  ['dog food', 'dogfood', 122],
-  ['cat', 'cat', 123],
-  ['diaper', 'baby', 124],
-  ['baby wipe', 'baby', 125],
+  ['banana', 'photo-1571771894821-ce9b6c11b08e'],
+  ['spinach', 'photo-1576045057995-568f588f82fb'],
+  ['apple', 'photo-1560806887-1e4cd0b6cbd6'],
+  ['milk', 'photo-1550583724-b2692b85b150'],
+  ['egg', 'photo-1506976785307-8732e854ad03'],
+  ['chicken', 'photo-1598103442097-8b74394b95c6'],
+  ['salmon', 'photo-1519708227418-c8fd9a32b7a2'],
+  ['sourdough', 'photo-1509440159596-0249088772ff'],
+  ['croissant', 'photo-1555507036-ab1f4038808a'],
+  ['pasta', 'photo-1551462147-ff29053bfc14'],
+  ['olive oil', 'photo-1474979266404-7eaacbcd87c5'],
+  ['chip', 'photo-1566478989037-eec170784d0b'],
+  ['chocolate', 'photo-1606313564200-e75d5e30476c'],
+  ['coffee', 'photo-1517701604599-bb29b565090c'],
+  ['sparkling water', 'photo-1548839140-29a749e1cf4d'],
+  ['ice cream', 'photo-1563805042-7684c019e1cb'],
+  ['pizza', 'photo-1513104890138-7c749659a591'],
+  ['paper towel', 'photo-1583947215259-38e31be8751f'],
+  ['dish soap', 'photo-1600857544200-b2f666a9a2ec'],
+  ['vitamin', 'photo-1571781926291-c477ebfd024b'],
+  ['shampoo', 'photo-1608248543803-ba4f8c70ae0b'],
+  ['dog food', 'photo-1589924691995-400dc9ecc119'],
+  ['cat', 'photo-1573865526739-10659fec78a5'],
+  ['diaper', 'photo-1516627145497-ae6968895b74'],
+  ['baby wipe', 'photo-1600857544200-b2f666a9a2ec'],
 ];
 
-/** Build a stable product photo URL from a product name. */
+/** Build a stable, real product photo URL from a product name. */
 export function buildImageUrl(name) {
   const productName = String(name || '').toLowerCase();
   const match = PRODUCT_PHOTOS.find(([keyword]) => productName.includes(keyword));
-  if (!match) {
-    return 'https://loremflickr.com/640/640/grocery?lock=200';
-  }
-  const [, term, lock] = match;
-  return `https://loremflickr.com/640/640/${term}?lock=${lock}`;
+  const photoId = match?.[1] || 'photo-1542838132-92c53300491e';
+  return `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=640&q=80`;
 }
 
 /** Generate a valid EAN-13 barcode (in-store "200" prefix + check digit). */
