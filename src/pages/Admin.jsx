@@ -14,7 +14,7 @@ function StockStatus({ quantity }) {
   if (quantity <= 0) {
     return <span className="admin-stock admin-stock-out">Out of Stock</span>;
   }
-  if (quantity <= 5) {
+  if (quantity < 5) {
     return (
       <span className="admin-stock admin-stock-low">
         Low Stock <span className="admin-stock-count">· {quantity}</span>
@@ -30,10 +30,7 @@ function StockStatus({ quantity }) {
 
 function AdminToast({ message, visible }) {
   return (
-    <div
-      role="status"
-      className={`admin-toast ${visible ? 'admin-toast-visible' : ''}`}
-    >
+    <div role="status" className={`admin-toast ${visible ? 'admin-toast-visible' : ''}`}>
       {message}
     </div>
   );
@@ -48,7 +45,7 @@ export default function Admin() {
   const [deleteTarget, setDeleteTarget] = useState(null);
 
   const lowStockCount = products.filter(
-    (product) => product.quantity > 0 && product.quantity <= 5
+    (product) => product.quantity > 0 && product.quantity < 5
   ).length;
   const outOfStockCount = products.filter((product) => product.quantity <= 0).length;
   const inventoryValue = products.reduce(
@@ -57,10 +54,9 @@ export default function Admin() {
   );
 
   const notify = (message) => {
-    toast.custom(
-      (t) => <AdminToast message={message} visible={t.visible} />,
-      { duration: 4000 }
-    );
+    toast.custom((t) => <AdminToast message={message} visible={t.visible} />, {
+      duration: 4000,
+    });
   };
 
   const openAdd = () => {
@@ -71,6 +67,14 @@ export default function Admin() {
   const openEdit = (product) => {
     setEditing(product);
     setFormOpen(true);
+  };
+
+  const openDelete = (product, trigger) => {
+    setDeleteTarget({
+      product,
+      anchorRect: trigger.getBoundingClientRect(),
+      trigger,
+    });
   };
 
   const handleSave = (fields) => {
@@ -86,7 +90,7 @@ export default function Admin() {
 
   const handleDelete = () => {
     if (!deleteTarget) return;
-    deleteProduct(deleteTarget.id);
+    deleteProduct(deleteTarget.product.id);
     notify('Product deleted');
     setDeleteTarget(null);
   };
@@ -100,12 +104,12 @@ export default function Admin() {
     { label: 'Total products', value: products.length },
     { label: 'Inventory value', value: formatCurrency(inventoryValue) },
     {
-      label: 'Low stock',
+      label: 'Low stock count',
       value: lowStockCount,
       valueClass: lowStockCount > 0 ? 'admin-stat-amber' : '',
     },
     {
-      label: 'Out of stock',
+      label: 'Out of stock count',
       value: outOfStockCount,
       valueClass: outOfStockCount > 0 ? 'admin-stat-red' : '',
     },
@@ -114,38 +118,36 @@ export default function Admin() {
   return (
     <div className="page-shell admin-page">
       <header className="admin-header">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+          <div className="flex min-w-0 items-center gap-3">
             <Logo size={32} />
-            <span className="text-lg font-semibold tracking-tight">
+            <span className="truncate text-base font-semibold tracking-tight sm:text-lg">
               Stock &amp; Co
             </span>
-            <span className="admin-label">Admin</span>
+            <span className="admin-label shrink-0">Admin</span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               className="header-icon-button"
             >
-              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+              {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
             </button>
-            <Link to="/" className="admin-back-link">
+            <Link to="/" className="admin-back-link" aria-label="Back to Shop">
               <ArrowLeft size={15} aria-hidden="true" />
-              Back to Shop
+              <span className="hidden sm:inline">Back to Shop</span>
             </Link>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-11">
-        <div className="flex flex-wrap items-end justify-between gap-5">
+      <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
+        <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <h1 className="page-title">
-              Inventory
-            </h1>
-            <p className="admin-subtitle mt-2 text-sm">
+            <h1 className="page-title">Inventory</h1>
+            <p className="admin-subtitle mt-3 text-sm font-light">
               {products.length} {products.length === 1 ? 'product' : 'products'} in catalog
             </p>
           </div>
@@ -156,14 +158,14 @@ export default function Admin() {
         </div>
 
         <section
-          className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4"
+          className="mt-9 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"
           aria-label="Inventory summary"
         >
           {stats.map((stat) => (
             <div key={stat.label} className="admin-stat-card">
               <p className="admin-stat-label section-label">{stat.label}</p>
               <p
-                className={`admin-stat-value mt-3 text-2xl font-semibold tracking-tight tabular-nums ${stat.valueClass || ''}`}
+                className={`admin-stat-value mt-4 font-semibold tracking-tight tabular-nums ${stat.valueClass || ''}`}
               >
                 {stat.value}
               </p>
@@ -172,21 +174,21 @@ export default function Admin() {
         </section>
 
         {products.length === 0 ? (
-          <section className="admin-empty-card mt-6">
+          <section className="admin-empty-card mt-7">
             <div className="admin-empty-art">
-              <PackageOpen size={42} strokeWidth={1.2} aria-hidden="true" />
+              <PackageOpen size={44} strokeWidth={1.2} aria-hidden="true" />
             </div>
-            <h2 className="mt-6 text-xl font-semibold">Nothing here yet</h2>
+            <h2 className="mt-7 text-xl font-semibold tracking-tight">Nothing here yet</h2>
             <p className="mt-2 text-sm font-light text-muted">
               Add your first product to get started.
             </p>
-            <button type="button" onClick={openAdd} className="admin-primary-button mt-6">
+            <button type="button" onClick={openAdd} className="admin-primary-button mt-7">
               <Plus size={16} aria-hidden="true" />
               Add product
             </button>
           </section>
         ) : (
-          <section className="admin-table-card mt-6" aria-label="Product catalog">
+          <section className="admin-table-card mt-7" aria-label="Product catalog">
             <div className="admin-table-scroll">
               <table className="w-full min-w-[980px] text-left text-sm">
                 <colgroup>
@@ -211,26 +213,26 @@ export default function Admin() {
                   {products.map((product) => (
                     <tr key={product.id} className="admin-table-row">
                       <td>
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-4">
                           <img
                             src={product.imageUrl}
                             alt=""
                             onError={handleImageError}
-                            className="h-10 w-10 shrink-0 rounded-lg object-cover"
+                            className="admin-product-image"
                           />
                           <div className="min-w-0">
                             <p className="admin-product-name truncate font-medium">{product.name}</p>
-                            <p className="mt-1 truncate font-mono text-xs text-muted">
+                            <p className="mt-1.5 truncate font-mono text-xs text-muted">
                               {product.barcode}
                             </p>
                           </div>
                         </div>
                       </td>
-                      <td className="text-muted">{product.category}</td>
+                      <td className="text-xs text-muted">{product.category}</td>
                       <td>
                         {product.discount > 0 ? (
                           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                            <span className="font-medium">
+                            <span className="admin-price-discounted font-medium">
                               {formatCurrency(effectivePrice(product))}
                             </span>
                             <span className="text-xs text-muted line-through">
@@ -238,13 +240,13 @@ export default function Admin() {
                             </span>
                           </div>
                         ) : (
-                          <span className="font-medium">
+                          <span className="admin-product-name font-medium">
                             {formatCurrency(product.price)}
                           </span>
                         )}
                       </td>
                       <td>
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2.5">
                           <StockStatus quantity={product.quantity} />
                           <button
                             type="button"
@@ -261,11 +263,11 @@ export default function Admin() {
                         {product.discount > 0 ? (
                           <span className="admin-discount-chip">−{product.discount}%</span>
                         ) : (
-                          <span className="text-muted">—</span>
+                          <span className="text-muted" aria-label="No discount">—</span>
                         )}
                       </td>
                       <td>
-                        <div className="flex justify-end gap-1">
+                        <div className="admin-row-actions">
                           <button
                             type="button"
                             onClick={() => openEdit(product)}
@@ -276,7 +278,7 @@ export default function Admin() {
                           </button>
                           <button
                             type="button"
-                            onClick={() => setDeleteTarget(product)}
+                            onClick={(event) => openDelete(product, event.currentTarget)}
                             aria-label={`Delete ${product.name}`}
                             className="admin-icon-button admin-delete-button"
                           >
@@ -306,9 +308,11 @@ export default function Admin() {
 
       {deleteTarget && (
         <ConfirmDialog
-          title={`Delete ${deleteTarget.name}?`}
+          title={`Delete ${deleteTarget.product.name}?`}
           message="This cannot be undone."
           confirmLabel="Delete"
+          anchorRect={deleteTarget.anchorRect}
+          returnFocus={deleteTarget.trigger}
           onConfirm={handleDelete}
           onCancel={() => setDeleteTarget(null)}
         />

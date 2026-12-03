@@ -514,34 +514,42 @@ html.dark {
 }
 
 .admin-page {
+  min-height: 100vh;
   background-color: var(--page-bg);
   color: var(--text-primary);
 }
 
 .admin-label {
   border-color: var(--accent);
+  border-radius: 6px;
+  padding: 3px 7px;
+  font-size: 10px;
 }
 
 .admin-back-link {
-  padding: 8px 10px;
+  min-height: 36px;
+  border-color: var(--border-color);
+  padding: 8px 11px;
   font-size: 13px;
 }
 
 .admin-primary-button,
 .admin-restock-button,
-.admin-icon-button {
+.admin-icon-button,
+.admin-popover-cancel,
+.admin-popover-delete {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border-radius: 10px;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  border-radius: 8px;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, opacity 150ms ease;
 }
 
 .admin-primary-button {
   min-height: 40px;
   border: 1px solid var(--accent);
-  padding: 8px 13px;
+  padding: 8px 14px;
   background: transparent;
   color: var(--accent);
   font-size: 13px;
@@ -549,20 +557,20 @@ html.dark {
 }
 
 .admin-primary-button:hover {
-  background: var(--hover-bg);
+  background: rgba(52, 211, 153, 0.07);
 }
 
 .admin-stat-card,
 .admin-table-card,
 .admin-empty-card {
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: 12px;
   background: var(--panel-bg);
 }
 
 .admin-stat-card {
   min-width: 0;
-  padding: 18px 20px;
+  padding: 22px;
 }
 
 .admin-stat-label,
@@ -575,6 +583,12 @@ html.dark {
   color: var(--text-primary);
 }
 
+.admin-stat-value {
+  overflow-wrap: anywhere;
+  font-size: clamp(22px, 2.25vw, 28px);
+  line-height: 1.2;
+}
+
 .admin-stat-amber {
   color: var(--warning) !important;
 }
@@ -584,13 +598,14 @@ html.dark {
 }
 
 .admin-table-card {
-  padding: 16px 24px 24px;
+  padding: 24px;
 }
 
 .admin-table-scroll {
-  max-height: min(68vh, 760px);
+  max-height: min(66vh, 720px);
   overflow: auto;
   scrollbar-color: var(--scrollbar) var(--panel-bg);
+  scrollbar-width: thin;
 }
 
 .admin-table-head {
@@ -602,16 +617,18 @@ html.dark {
 }
 
 .admin-table-head th {
-  padding: 14px 12px;
+  padding: 15px 12px 17px;
   color: var(--text-secondary);
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.09em;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .admin-table-row {
-  height: 64px;
+  height: 72px;
   border-bottom: 1px solid var(--border-subtle);
   transition: background-color 150ms ease;
 }
@@ -625,12 +642,42 @@ html.dark {
 }
 
 .admin-table-row td {
-  padding: 10px 12px;
+  padding: 14px 12px;
+}
+
+.admin-product-image {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--image-bg);
+  object-fit: cover;
+}
+
+.admin-price-discounted {
+  color: var(--accent);
+}
+
+.admin-stock {
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.admin-stock-out {
+  border-color: transparent;
+  background: var(--hover-bg);
+  color: var(--text-secondary);
 }
 
 .admin-restock-button {
-  min-width: 34px;
-  min-height: 27px;
+  min-width: 36px;
+  min-height: 28px;
+  flex-shrink: 0;
   border: 1px solid var(--accent);
   padding: 3px 7px;
   background: transparent;
@@ -640,41 +687,56 @@ html.dark {
 }
 
 .admin-restock-button:hover {
-  background: var(--hover-bg);
+  background: rgba(52, 211, 153, 0.07);
+}
+
+.admin-row-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 3px;
 }
 
 .admin-icon-button {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border: 1px solid transparent;
   color: var(--text-secondary);
+  opacity: 0.58;
+}
+
+.admin-table-row:hover .admin-icon-button,
+.admin-row-actions:focus-within .admin-icon-button,
+.admin-icon-button:focus-visible {
+  opacity: 1;
 }
 
 .admin-icon-button:hover,
 .admin-icon-button:focus-visible {
-  background: var(--hover-bg);
+  border-color: var(--border-color);
+  background: var(--panel-bg);
   color: var(--text-primary);
 }
 
 .admin-delete-button:hover,
 .admin-delete-button:focus-visible {
+  border-color: rgba(239, 68, 68, 0.35);
   color: var(--danger);
 }
 
 .admin-empty-card {
   display: flex;
-  min-height: 350px;
+  min-height: 380px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 32px 20px;
+  padding: 40px 24px;
   text-align: center;
 }
 
 .admin-empty-art {
   display: flex;
-  width: min(100%, 440px);
-  height: 145px;
+  width: min(100%, 480px);
+  height: 160px;
   align-items: center;
   justify-content: center;
   border: 1px solid var(--border-subtle);
@@ -685,15 +747,63 @@ html.dark {
   color: var(--text-secondary);
 }
 
-.admin-toast {
+.admin-popover-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.admin-delete-popover {
+  position: fixed;
+  z-index: 51;
+  width: min(320px, calc(100vw - 32px));
   border: 1px solid var(--border-color);
-  border-left: 2px solid var(--accent);
   border-radius: 12px;
-  padding: 12px 16px;
+  padding: 20px;
+  background: var(--panel-bg);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.34);
+}
+
+.admin-popover-cancel,
+.admin-popover-delete {
+  min-height: 34px;
+  padding: 6px 11px;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.admin-popover-cancel {
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+}
+
+.admin-popover-cancel:hover {
+  border-color: var(--border-color);
+  background: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+.admin-popover-delete {
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+
+.admin-popover-delete:hover {
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.admin-toast {
+  max-width: min(420px, calc(100vw - 32px));
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 13px 17px;
   background: var(--panel-bg);
   color: var(--text-primary);
   font-size: 13px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
   opacity: 0;
   transform: translateY(4px);
   transition: opacity 150ms ease, transform 150ms ease;
@@ -702,6 +812,12 @@ html.dark {
 .admin-toast-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (hover: none) {
+  .admin-icon-button {
+    opacity: 1;
+  }
 }
 
 .empty-state {
